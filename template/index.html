@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nom du produit — site animé au scroll</title>
+  <meta name="description" content="Un site dont la vidéo se lit au fil du scroll." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Remplace les polices par celles de ta marque -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- 1. Loader -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-brand">NOM DU PRODUIT</div>
+    <div class="loader-track"><div id="loader-bar"></div></div>
+    <div id="loader-percent">0%</div>
+  </div>
+
+  <!-- 2. Header fixe -->
+  <header class="site-header">
+    <nav>
+      <a class="logo" href="#top">NOM</a>
+      <ul>
+        <li><a href="#feature-1">Produit</a></li>
+        <li><a href="#stats">Chiffres</a></li>
+        <li><a href="#cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 3. Hero autonome (100vh, fond uni) -->
+  <section class="hero-standalone" id="top">
+    <span class="section-label">001 / Introduction</span>
+    <h1 class="hero-heading" data-split-words>Le produit qui se lit en scrollant</h1>
+    <p class="hero-tagline">Une vidéo. Des centaines d'images. Ton scroll pilote tout.</p>
+    <div class="scroll-indicator" aria-hidden="true">
+      <span>Scrolle</span>
+      <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><path d="M8 2v18M2 14l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+
+  <!-- 4. Canvas (fixe, plein écran) — scrub image par image -->
+  <div class="canvas-wrap" id="canvas-wrap">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <!-- 4bis. Mobile / mouvement réduit : les mêmes actes en clips vidéo autoplay -->
+  <div class="video-stage" id="video-stage" aria-hidden="true"></div>
+
+  <!-- 5. Voile sombre pour la section chiffres -->
+  <div id="dark-overlay"></div>
+
+  <!-- 6. Marquee : texte géant qui glisse au scroll -->
+  <div class="marquee-wrap" data-enter="40" data-leave="60" data-scroll-speed="-30" aria-hidden="true">
+    <div class="marquee-text">Fluide · Immersif · Cinématique · Fluide · Immersif · Cinématique ·</div>
+  </div>
+
+  <!-- 7. Conteneur de scroll : 800vh minimum pour 6 sections -->
+  <main id="scroll-container">
+
+    <section class="scroll-section section-content align-left" id="feature-1"
+             data-enter="12" data-leave="26" data-animation="slide-left">
+      <div class="section-inner">
+        <span class="section-label">002 / Ce que c'est</span>
+        <h2 class="section-heading">Une expérience, pas une page.</h2>
+        <p class="section-body">Chaque pixel de la vidéo est calé sur ta position dans la page. Tu descends, la scène avance. Tu remontes, elle recule.</p>
+      </div>
+    </section>
+
+    <section class="scroll-section section-content align-right"
+             data-enter="28" data-leave="42" data-animation="clip-reveal">
+      <div class="section-inner">
+        <span class="section-label">003 / Comment</span>
+        <h2 class="section-heading">Découpée en images.</h2>
+        <p class="section-body">La vidéo est segmentée en une série d'images WebP. Le canvas affiche celle qui correspond au scroll, dans les deux sens.</p>
+      </div>
+    </section>
+
+    <section class="scroll-section section-content align-left"
+             data-enter="44" data-leave="56" data-animation="rotate-in">
+      <div class="section-inner">
+        <span class="section-label">004 / Pourquoi</span>
+        <h2 class="section-heading">Le produit reste au centre.</h2>
+        <p class="section-body">Le texte vit sur les côtés. Le centre est réservé à ce que tu montres.</p>
+      </div>
+    </section>
+
+    <section class="scroll-section section-stats" id="stats"
+             data-enter="60" data-leave="74" data-animation="stagger-up">
+      <div class="stats-grid">
+        <div class="stat"><span class="stat-number" data-value="240" data-decimals="0">0</span><span class="stat-suffix">images</span><span class="stat-label">extraites de la vidéo</span></div>
+        <div class="stat"><span class="stat-number" data-value="60" data-decimals="0">0</span><span class="stat-suffix">fps</span><span class="stat-label">de fluidité au scroll</span></div>
+        <div class="stat"><span class="stat-number" data-value="2.4" data-decimals="1">0</span><span class="stat-suffix">s</span><span class="stat-label">de chargement</span></div>
+        <div class="stat"><span class="stat-number" data-value="100" data-decimals="0">0</span><span class="stat-suffix">%</span><span class="stat-label">automatique</span></div>
+      </div>
+    </section>
+
+    <section class="scroll-section section-content align-right"
+             data-enter="76" data-leave="88" data-animation="scale-up">
+      <div class="section-inner">
+        <span class="section-label">005 / Détail</span>
+        <h2 class="section-heading">Chaque section entre différemment.</h2>
+        <p class="section-body">Glissement, révélation, rotation, échelle : jamais deux fois la même entrée à la suite.</p>
+      </div>
+    </section>
+
+    <section class="scroll-section section-cta align-left" id="cta"
+             data-enter="90" data-leave="100" data-animation="fade-up" data-persist="true">
+      <div class="section-inner">
+        <span class="section-label">006 / Et maintenant</span>
+        <h2 class="section-heading">Fais le tien.</h2>
+        <p class="section-body">Donne une vidéo, récupère un site.</p>
+        <a class="cta-button" href="#top">Commencer</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="js/manifest.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
